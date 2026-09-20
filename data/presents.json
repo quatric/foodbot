@@ -1,0 +1,44 @@
+{
+    "templates": [
+        "hands {user} a {gift}"
+    ],
+    "parts": {
+        "gift": [
+            "Lighter",
+            "VCR",
+            "Video Game",
+            "Blu-Ray Player",
+            "Chocolate",
+            "Socks",
+            "Necklace",
+            "Watch",
+            "20 dollars",
+            "100 dollars",
+            "50 dollars",
+            "5 dollars",
+            "Lego set",
+            "Makeup",
+            "Gloves",
+            "TV",
+            "Game Console",
+            "Amazon Gift Card",
+            "Handheld Console",
+            "DS",
+            "Home Depot Gift Card",
+            "Grocery Store Gift Card",
+            "Costco Gift Card",
+            "Dollar Store Gift Card",
+            "Mall Gift Card",
+            "Spa Gift Card",
+            "Computer",
+            "Laptop",
+            "Toaster",
+            "Mixer",
+            "Pen",
+            "Notepad",
+            "DVD",
+            "Lottery Ticket",
+            "Blu-Ray"
+        ]
+    }
+}

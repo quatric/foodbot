@@ -1,0 +1,64 @@
+{
+    "templates": [
+        "grabs {user}'s head and rips it clean off their body.",
+        "grabs a {gun} and riddles {user}'s body with bullets.",
+        "gags and ties {user} then throws them off a {tall_thing}.",
+        "crushes {user} with a huge spiked {spiked_thing}.",
+        "glares at {user} until they die of boredom.",
+        "gets some friends together and shivs {user} a few times.",
+        "smashes {user}'s head in with a {weapon_crush}.",
+        "shoves {user} into a microwave and waits until they pop.",
+        "unleashes the armies of Isengard on {user}.",
+        "gags and ties {user} then throws them off a {tall_thing} to their death.",
+        "reaches out and punches right through {user}'s chest.",
+        "beheads {user} with a {weapon_slice} and uses their head to play {ball_game}.",
+        "throws {user} to Cthulhu and watches them get ripped to shreds.",
+        "feeds {user} to an angry {beast}.",
+        "turns {user} into a snail and covers them in salt.",
+        "puts {user} into a sack, throws the sack in the river, and hurls the river into space.",
+        "goes bowling with {user}'s disembodied head."
+    ],
+    "parts": {
+        "gun": [
+            "AK47",
+            "machine gun",
+            "automatic pistol",
+            "Uzi"
+        ],
+        "beast": [
+            "black dragon",
+            "owlbear",
+            "kraken"
+        ],
+        "ball_game": [
+            "baseball",
+            "football",
+            "soccer",
+            "tennis"
+        ],
+        "weapon_slice": [
+            "sharpened katana",
+            "chainsaw",
+            "rusty scythe",
+            "polished axe"
+        ],
+        "weapon_crush": [
+            "spiked mace",
+            "baseball bat",
+            "wooden club",
+            "massive steel ball",
+            "heavy iron rod"
+        ],
+        "tall_thing": [
+            "bridge",
+            "tall building",
+            "cliff",
+            "mountain"
+        ],
+        "spiked_thing": [
+            "boulder",
+            "rock",
+            "barrel of rocks"
+        ]
+    }
+}
