@@ -93,3 +93,11 @@ lists at the top of `bot.py` — add a new `data/<name>.json` file with a
 - `wine.json` (Yuuki) — a large curated real-world wine list (copyright risk,
   off-theme)
 - `nextzeldagame.json`, `randomquestion.json` (Yuuki) — off-topic
+
+
+---
+
+## Contact
+
+- Email: quatricsoftware@gmail.com
+- Discord: https://discord.gg/GDsUqK498S
