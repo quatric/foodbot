@@ -82,9 +82,10 @@ FOOD_ITEMS = [
 ]
 
 ATTACKS = [
-    ("kill", "🔪", "\"Kill\" someone (all in good fun).", "kills"),
+    ("kill", "🔪", '"Kill" someone (all in good fun).', "kills"),
     ("slap", "👋", "Slap someone!", "slaps"),
 ]
+
 
 @bot.event
 async def on_ready():
@@ -98,11 +99,13 @@ def register_generated_command(name: str, emoji: str, description: str, data_fil
     data = load_json(data_file)
 
     if requires_target:
+
         @app_commands.describe(user="Who to target")
         async def handler(interaction: discord.Interaction, user: discord.Member):
             generator = TextGenerator(data["templates"], data["parts"], variables={"user": user.mention})
             await interaction.response.send_message(f"{emoji} {interaction.user.mention} {generator.generate_string()}")
     else:
+
         @app_commands.describe(user="Who to give it to (defaults to you)")
         async def handler(interaction: discord.Interaction, user: discord.Member | None = None):
             target = user or interaction.user
@@ -124,14 +127,37 @@ for name, emoji, description, data_file in ATTACKS:
 # ---------- misc fun commands (alphabetical by command name) ----------
 
 BISCUITS = [
-    "Bourbon Cream", "Caramel Digestive", "Caramel Wafer", "Chocolate Digestive", "Chocolate Finger",
-    "Chocolate Hobnob", "Custard Cream", "Digestive", "Fig Roll", "Fruit Shortcake",
-    "Ginger Nut", "Hobnob", "Jammie Dodger", "Lemon Puff", "Malted Milk",
-    "Nice", "Oatie", "Rich Tea", "Rich Tea Finger", "Shortbread Round",
+    "Bourbon Cream",
+    "Caramel Digestive",
+    "Caramel Wafer",
+    "Chocolate Digestive",
+    "Chocolate Finger",
+    "Chocolate Hobnob",
+    "Custard Cream",
+    "Digestive",
+    "Fig Roll",
+    "Fruit Shortcake",
+    "Ginger Nut",
+    "Hobnob",
+    "Jammie Dodger",
+    "Lemon Puff",
+    "Malted Milk",
+    "Nice",
+    "Oatie",
+    "Rich Tea",
+    "Rich Tea Finger",
+    "Shortbread Round",
 ]
 BISCUIT_FLAVORS = [
-    "delectable", "delicious", "gorgeous", "irresistible", "luscious",
-    "mouth watering", "scrumptious", "tasty", "yummy",
+    "delectable",
+    "delicious",
+    "gorgeous",
+    "irresistible",
+    "luscious",
+    "mouth watering",
+    "scrumptious",
+    "tasty",
+    "yummy",
 ]
 BISCUIT_METHODS = ["buys", "force feeds", "gets", "gives", "grants", "makes"]
 
@@ -145,21 +171,78 @@ PRESENTS = load_json("presents")
 RANDOM_QUESTION = load_json("randomquestion")
 
 SNACKS = [
-    "almonds", "animal crackers", "an apple", "a bagel", "a banana",
-    "beef jerky", "bread", "a brownie", "a carrot", "cashews",
-    "celery", "cheese balls", "Cheetos", "Cheez-Its", "cherries",
-    "Chex Mix", "Chips Ahoy! cookies", "chocolate", "a coconut", "a corn dog",
-    "crackers", "a cupcake", "a donut", "Doritos", "french fries",
-    "Fritos", "a Fruit Roll-Up", "fruit snacks", "Funyuns", "Goldfish",
-    "graham crackers", "a granola bar", "grapes", "gummy bears", "a hot dog",
-    "Jell-O", "a kiwi", "marshmallows", "a muffin", "nachos",
-    "Nilla wafers", "a Nutty Bar", "an Oatmeal Creme Pie", "an orange", "Oreos",
-    "a peach", "peanuts", "pecans", "a plum", "a Pop Tart",
-    "popcorn", "potato chips", "pretzels", "Pringles", "pudding",
-    "rice cakes", "Ritz crackers", "Ruffles", "a snack cake", "strawberries",
-    "sunflower seeds", "swiss rolls", "Takis", "Teddy Grahams", "Tostitos",
-    "Trail Mix", "Triscuits", "Twinkies", "watermelon", "Wheat Thins",
-    "yogurt", "a Zebra Cake",
+    "almonds",
+    "animal crackers",
+    "an apple",
+    "a bagel",
+    "a banana",
+    "beef jerky",
+    "bread",
+    "a brownie",
+    "a carrot",
+    "cashews",
+    "celery",
+    "cheese balls",
+    "Cheetos",
+    "Cheez-Its",
+    "cherries",
+    "Chex Mix",
+    "Chips Ahoy! cookies",
+    "chocolate",
+    "a coconut",
+    "a corn dog",
+    "crackers",
+    "a cupcake",
+    "a donut",
+    "Doritos",
+    "french fries",
+    "Fritos",
+    "a Fruit Roll-Up",
+    "fruit snacks",
+    "Funyuns",
+    "Goldfish",
+    "graham crackers",
+    "a granola bar",
+    "grapes",
+    "gummy bears",
+    "a hot dog",
+    "Jell-O",
+    "a kiwi",
+    "marshmallows",
+    "a muffin",
+    "nachos",
+    "Nilla wafers",
+    "a Nutty Bar",
+    "an Oatmeal Creme Pie",
+    "an orange",
+    "Oreos",
+    "a peach",
+    "peanuts",
+    "pecans",
+    "a plum",
+    "a Pop Tart",
+    "popcorn",
+    "potato chips",
+    "pretzels",
+    "Pringles",
+    "pudding",
+    "rice cakes",
+    "Ritz crackers",
+    "Ruffles",
+    "a snack cake",
+    "strawberries",
+    "sunflower seeds",
+    "swiss rolls",
+    "Takis",
+    "Teddy Grahams",
+    "Tostitos",
+    "Trail Mix",
+    "Triscuits",
+    "Twinkies",
+    "watermelon",
+    "Wheat Thins",
+    "yogurt",
+    "a Zebra Cake",
 ]
 
 
@@ -242,10 +325,13 @@ async def random_question(interaction: discord.Interaction):
 @app_commands.describe(user="Who to hand the snack to (defaults to you)")
 async def snack(interaction: discord.Interaction, user: discord.Member | None = None):
     target = user or interaction.user
-    await interaction.response.send_message(f"🍿 {interaction.user.mention} hands {target.mention} {random.choice(SNACKS)}!")
+    await interaction.response.send_message(
+        f"🍿 {interaction.user.mention} hands {target.mention} {random.choice(SNACKS)}!"
+    )
 
 
 # ---------- user context-menu commands (right-click a user -> Apps -> ...) ----------
+
 
 @installable
 @bot.tree.context_menu(name="Slap")
@@ -258,7 +344,9 @@ async def slap_context_menu(interaction: discord.Interaction, member: discord.Me
 @installable
 @bot.tree.context_menu(name="Give Snack")
 async def snack_context_menu(interaction: discord.Interaction, member: discord.Member):
-    await interaction.response.send_message(f"🍿 {interaction.user.mention} hands {member.mention} {random.choice(SNACKS)}!")
+    await interaction.response.send_message(
+        f"🍿 {interaction.user.mention} hands {member.mention} {random.choice(SNACKS)}!"
+    )
 
 
 if __name__ == "__main__":
